@@ -46,7 +46,6 @@ class Standard
 		$manager = \Aimeos\MShop::create( $this->context(), 'media/property/type' );
 
 		$search = $manager->filter( true )->slice( 0, 10000 );
-		$search->setConditions( $search->compare( '==', 'media.property.type.domain', 'media' ) );
 		$search->setSortations( [$search->sort( '+', 'media.property.type.position' )] );
 
 		$view->propertyTypes = $manager->search( $search );

@@ -49,7 +49,7 @@ if( ( $path = $this->pageCmsItem->getUrl() ) !== '/' ) {
 		<?php endforeach ?>
 
 		<?php foreach( $this->pageCmsItem->getRefItems( 'text', 'meta-description', 'default' ) as $textItem ) : ?>
-			<meta property="og:description" content="<?= $enc->attr( $textItem->getContent() ) ?>">
+			<meta property="og:description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
 			<meta name="description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ); ?>">
 		<?php endforeach ?>
 

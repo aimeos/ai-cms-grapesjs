@@ -77,13 +77,10 @@ $enc = $this->encoder();
 
 								<div class="form-group row mandatory">
 									<div class="col-sm-12">
-										<textarea is="vue:ckeditor" v-if="element['_show']" class="form-control item-content" required="required"
+										<textarea v-if="element['_show']" class="form-control item-content" required="required" rows="5"
 											tabindex="<?= $enc->attr( $this->get( 'tabindex' ) ) ?>"
-											v-bind:editor="CKEditor"
-											v-bind:config="Aimeos.ckeditor"
-											v-bind:disabled="!can('change', index)"
-											v-bind:model-value="element['text.content']"
-											@blur="(...args) => update(element, ...args)"
+											v-bind:readonly="!can('change', index)"
+											v-model="element['text.content']"
 										></textarea>
 										<textarea v-show="!element['_show']" class="form-control item-content" readonly
 											v-bind:name="`<?= $enc->js( $this->formparam( array( 'seo', '_idx_', 'text.content' ) ) ) ?>`.replace('_idx_', index)"

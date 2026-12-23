@@ -52,7 +52,7 @@ $enc = $this->encoder();
 									</a>
 									<div class="dropdown-menu dropdown-menu-end" v-bind:aria-labelledby="'translate-menu-' + index">
 										<?php foreach( ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ru'] as $lang ) : ?>
-											<a class="dropdown-item" href="#" v-on:click="translate(index, `<?= strtoupper( $lang ) ?>`)"><?= $enc->html( $this->translate( 'language', $lang ) ) ?></a>
+											<a class="dropdown-item" href="#" v-on:click="translate(index, `<?= $enc->js( strtoupper( $lang ) ) ?>`)"><?= $enc->html( $this->translate( 'language', $lang ) ) ?></a>
 										<?php endforeach ?>
 									</div>
 								</div>
